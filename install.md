@@ -15,3 +15,14 @@ $ vim style/index.css
 # @import "tailwindcss";
 $ npx @tailwindcss/cli -i style/index.scss -o style/main.scss --watch  # 实时监测项目中的css改动，实时更新需要的css
 ```
+
+## 部署
+```shell
+$ cargo leptos build --release
+$ export LEPTOS_OUTPUT_NAME="aky_chendu_axum_leptos_tailwindcss"
+$ export LEPTOS_SITE_ROOT="site"
+$ export LEPTOS_SITE_PKG_DIR="pkg"
+$ export LEPTOS_SITE_ADDR="127.0.0.1:3000"
+$ export LEPTOS_RELOAD_PORT="3001"
+$ target/release/server
+```
