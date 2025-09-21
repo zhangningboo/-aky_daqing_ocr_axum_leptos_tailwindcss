@@ -1,8 +1,11 @@
-use axum::Router;
+use std::sync::Arc;
+use axum::{routing::post, Router};
 use leptos::prelude::*;
 use leptos_axum::{generate_route_list, LeptosRoutes};
 use app::*;
 use leptos::logging::log;
+
+mod api;
 
 #[tokio::main]
 async fn main() {
@@ -18,6 +21,7 @@ async fn main() {
             let leptos_options = leptos_options.clone();
             move || shell(leptos_options.clone())
         })
+        .route("/api/user", post(api::create_user))
         .fallback(leptos_axum::file_and_error_handler(shell))
         .with_state(leptos_options);
 
