@@ -6,6 +6,7 @@ use app::*;
 use leptos::logging::log;
 
 mod api;
+mod ffi;
 
 #[tokio::main]
 async fn main() {
@@ -22,6 +23,7 @@ async fn main() {
             move || shell(leptos_options.clone())
         })
         .route("/api/user", post(api::create_user))
+        .route("/api/ocr_rec_model_test", post(api::ocr_rec_model_test))
         .fallback(leptos_axum::file_and_error_handler(shell))
         .with_state(leptos_options);
 

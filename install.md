@@ -1,4 +1,26 @@
+## config
 ```shell
+$ cat ~/.cargo/config
+[source.crates-io]
+replace-with = 'rsproxy-sparse'
+[source.rsproxy]
+registry = "https://rsproxy.cn/crates.io-index"
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+[registries.rsproxy]
+index = "https://rsproxy.cn/crates.io-index"
+[net]
+git-fetch-with-cli = true
+
+[target.x86_64-unknown-linux-gnu]
+linker = "gcc" # 或 ld
+rustflags = ["-C", "link-arg=-fuse-ld=gold"] # 或指定 GNU ld
+```
+
+## 工程初始化
+```shell
+$ cargo install cargo-leptos --locked
+$ rustup target add wasm32-unknown-unknown
 $ cargo leptos new --git git@github.com:zhangningboo/start-axum-workspace.git
 $ cd start-axum-workspace
 $ cargo leptos watch
